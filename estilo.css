@@ -1,0 +1,129 @@
+
+ body {
+  background-color: #E5E7EB;
+  color: #1F2937;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+header {
+  background-color: #1E3A8A;
+  padding: 8px 15px;
+  position: relative;
+}
+.contenido{
+ max-width: 900px;
+  margin: 20px auto; 
+  padding: 0 20px;
+}
+.formatoblanco {
+  background: #FFFFFF;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+h2 {
+  color: #1E3A8A;
+  font-size: 20px;
+  margin: 0 0 15px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E5E7EB;
+}
+h3 {
+  color: #1E3A8A;
+  font-size: 17px;
+  margin: 20px 0 10px 0;
+}
+.titulo-menu {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 600; 
+  text-align: center;
+  letter-spacing: 1px;
+  padding: 4px 0; 
+  margin: 0;
+}
+#menu-toggle {
+  display: none;
+}
+.boton-hamburguesa {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  width: 24px;
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  z-index: 100;
+}
+.boton-hamburguesa span {
+  background-color: white;
+  height: 2px; 
+  margin: 2px 0;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+#menu-toggle:checked ~ .boton-hamburguesa span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+#menu-toggle:checked ~ .boton-hamburguesa span:nth-child(2) {
+  opacity: 0;
+}
+#menu-toggle:checked ~ .boton-hamburguesa span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+.navegacion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: #1E3A8A;
+  padding-top: 50px;
+  
+  transform: translateX(-100%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  z-index: 99;
+}
+.navegacion ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.navegacion ul li a {
+  display: block;
+  color: white;
+  padding: 14px 25px;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.navegacion ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #BFDBFE;
+}
+
+#menu-toggle:checked ~ .navegacion {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.fondo-cerrar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 98;
+}
+#menu-toggle:checked ~ .fondo-cerrar {
+  opacity: 1;
+  visibility: visible;
+}
